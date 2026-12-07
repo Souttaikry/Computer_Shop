@@ -19,28 +19,11 @@ app.use(express.static(path.join(__dirname, 'public')
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'testing.html'));
 });
-const mongoUri = process.env.MONGODB_URI || (!process.env.VERCEL && 'mongodb://localhost:27017/Computer_shop');
-if (mongoUri) {
-    mongoose.connect(mongoUri, { dbName: 'Computer_shop' }).catch(err => {
-        console.error('MongoDB connection failed:', err.message);
-    });
-} else {
-    console.error('MONGODB_URI must be configured in Vercel to connect to the database.');
-}
-
-if (require.main === module) {
-    app.listen(process.env.PORT || 5000, () => {
-        console.log(`Server is running on port ${process.env.PORT || 5000}`);
-    });
-}
-module.exports = app;
-
-app.use('/api', (req, res, next) => {
-    if (!mongoUri) {
-        return res.status(503).json({ error: 'Database is not configured. Set MONGODB_URI in Vercel.' });
-    }
-    next();
+mongoose.connect('mongodb://localhost:27017/Computer_shop');//switch to mongodb 
+app.listen(5000, () => {
+    console.log('Server is running on port 5000');
 });
+module.exports = app;
 
 // ===== Dashboard Statistics API =====
 
@@ -144,22 +127,39 @@ app.get('/api/instock', async (req, res) => {
 
 
 // ================= CREATE instock =================
-app.post('/api/instock', async (req, res) => {
-    try {
-        const count = await Instock.countDocuments();
-        const newInstock = new Instock({
-            instock_id: count + 1,
-            po_id: req.body.po_id,
-            supplier_id: req.body.supplier_id,
-            receive_date: req.body.receive_date,
-            received_by: req.body.received_by || ''
-        });
-        await newInstock.save();
-        res.status(201).json(newInstock);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
+// app.post('/api/instock', async (req, res) => {
+//     try {
+//         const newInstock = new Instock(req.body);
+//         await newInstock.save();
+//         res.status(201).json(newInstock);
+//     } catch (err) {
+//         console.log("ERROR:", err.message);
+//         res.status(500).json({ error: err.message });
+//     }
+// });
+
+// app.post('/api/instock', async (req, res) => {
+//     try {
+
+//         const count = await Instock.countDocuments();
+
+//         const newInstock = new Instock({
+//             instock_id: count + 1,
+//             po_id: req.body.po_id,
+//             supplier_id: req.body.supplier_id,
+//             receive_date: req.body.receive_date,
+//             received_by: req.body.received_by || ""
+//         });
+
+//         await newInstock.save();
+
+//         res.json(newInstock);
+
+//     } catch (err) {
+//         console.log("ERROR:", err.message);
+//         res.status(500).json({ error: err.message });
+//     }
+// });
 
 // ================= UPDATE instock =================
 app.put('/api/instock/:id', async (req, res) => {
@@ -333,60 +333,130 @@ app.delete('/api/orders/:id', async (req, res) => {
 });
 
 
-// ================= GET ALL SUPPLIERS =================
-app.get('/api/suppliers', async (req, res) => {
+// ================= GET ALL instock =================
+app.get('/api/Item_Orders', async (req, res) => {
     try {
-        const suppliers = await Suppliers.find().sort({ createdAt: -1 });
-        res.json(suppliers);
+        const itemOrders = await ItemOrders.find().sort({ createdAt: -1 });
+        res.json(itemOrders);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-// ================= CREATE SUPPLIER =================
-app.post('/api/suppliers', async (req, res) => {
+// ================= CREATE instock =================
+app.post('/api/Item_Orders', async (req, res) => {
     try {
-        const newSupplier = new Suppliers({
+        const newItemOrder  = new ItemOrders(req.body);
+        await newItemOrder.save();
+        res.status(201).json(newItemOrder);
+    } catch (err) {
+        console.log("ERROR:", err.message);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// ================= UPDATE order =================
+app.put('/api/Item_Orders/:id', async (req, res) => {
+    try {
+        const updatedItemOrder = await ItemOrders.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true }
+        );
+        res.json(updatedItemOrder);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// ================= DELETE order =================
+app.delete('/api/Item_Orders/:id', async (req, res) => {
+    try {
+        await Orders.findByIdAndDelete(req.params.id);
+        res.json({ message: "Order deleted" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// ================= GET ALL SUPPLIERS =================
+app.get('/api/supplier', async (req, res) => {
+    try {
+
+        const suppliers = await Supplier.find().sort({ createdAt: -1 });
+
+        res.json(suppliers);
+
+    } catch (err) {
+
+        res.status(500).json({ error: err.message });
+
+    }
+});
+
+
+// ================= CREATE SUPPLIER =================
+app.post('/api/supplier', async (req, res) => {
+    try {
+
+        const newSupplier = new Supplier({
             supplier_id: req.body.supplier_id,
             name: req.body.name,
             phone: req.body.phone,
-            email: req.body.email,
             address: req.body.address
         });
+
         await newSupplier.save();
+
         res.status(201).json(newSupplier);
+
     } catch (err) {
+
+        console.log(err);
+
         res.status(500).json({ error: err.message });
+
     }
 });
 
+
 // ================= UPDATE SUPPLIER =================
-app.put('/api/suppliers/:id', async (req, res) => {
+app.put('/api/supplier/:id', async (req, res) => {
     try {
-        const updatedSupplier = await Suppliers.findByIdAndUpdate(
+
+        const updatedSupplier = await Supplier.findByIdAndUpdate(
             req.params.id,
             {
                 supplier_id: req.body.supplier_id,
                 name: req.body.name,
                 phone: req.body.phone,
-                email: req.body.email,
                 address: req.body.address
             },
             { new: true }
         );
+
         res.json(updatedSupplier);
+
     } catch (err) {
+
         res.status(500).json({ error: err.message });
+
     }
 });
 
+
 // ================= DELETE SUPPLIER =================
-app.delete('/api/suppliers/:id', async (req, res) => {
+app.delete('/api/supplier/:id', async (req, res) => {
     try {
-        await Suppliers.findByIdAndDelete(req.params.id);
+
+        await Supplier.findByIdAndDelete(req.params.id);
+
         res.json({ message: "Supplier deleted" });
+
     } catch (err) {
+
         res.status(500).json({ error: err.message });
+
     }
 });
 
@@ -606,5 +676,14 @@ app.delete('/api/Purchase_Orders/:id', async (req,res)=>{
 
 });
 
+// ================= DELETE Supplier =================
+app.delete('/api/suppliers/:id', async (req, res) => {
+    try {
+        await Suppliers.findByIdAndDelete(req.params.id);
+        res.json({ message: "Supplier deleted" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 

@@ -3,50 +3,39 @@ let editId = null;
 
 // ================= LOAD CUSTOMERS =================
 async function loadCustomers() {
+    
+    const res = await fetch('/api/customers');
+    const data = await res.json();
+
     const tbody = document.querySelector("tbody");
-    tbody.innerHTML = '<tr><td colspan="7">Loading customers...</td></tr>';
+    tbody.innerHTML = "";
 
-    try {
-        const res = await fetch('/api/customers');
-        if (!res.ok) {
-            throw new Error(`Could not load customers (${res.status})`);
-        }
-        const data = await res.json();
+    data.forEach(c => {
 
-        tbody.innerHTML = "";
-        data.forEach(c => {
-            tbody.insertAdjacentHTML("beforeend", `
-                <tr>
-                    <td><input type="checkbox" class="rowCheckbox" value="${c._id}"></td>
-                    <td>${c._id}</td>
-                    <td>${c.customer_id || ""}</td>
-                    <td>${c.name || ""}</td>
-                    <td>${c.phone || ""}</td>
-                    <td>${c.address || ""}</td>
+        tbody.insertAdjacentHTML("beforeend", `
+            <tr>
+                <td><input type="checkbox" class="rowCheckbox" value="${c._id}"></td>
+                <td>${c._id}</td>
+                <td>${c.customer_id || ""}</td>
+                <td>${c.name}</td>
+                <td>${c.phone}</td>
+                <td>${c.address}</td>
 
-                    <td>
-                        <button class="btn edit"
-                            onclick="editCustomer('${c._id}','${c.customer_id || ""}','${c.name || ""}','${c.phone || ""}','${c.address || ""}')">
-                            Edit
-                        </button>
+                <td>
+                    <button class="btn edit"
+                        onclick="editCustomer('${c._id}','${c.customer_id}','${c.name}','${c.phone}','${c.address}')">
+                        Edit
+                    </button>
 
-                        <button class="btn delete"
-                            onclick="deleteCustomer('${c._id}')">
-                            Delete
-                        </button>
-                    </td>
-                </tr>
-            `);
-        });
+                    <button class="btn delete"
+                        onclick="deleteCustomer('${c._id}')">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `);
 
-        if (data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7">No customers found.</td></tr>';
-        }
-    } catch (error) {
-        console.error(error);
-        tbody.innerHTML = '<tr><td colspan="7">Could not load customers. Check the database connection.</td></tr>';
-    }
-
+    });
 }
 
 // ================= ADD / UPDATE =================
