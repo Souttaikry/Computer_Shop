@@ -1,0 +1,33 @@
+[{
+  "_id": {
+    "$oid": "690dfa47ebb9a874dc57f4a4"
+  },
+  "order_id": 1001,
+  "payment_type": "Cash",
+  "amount": 700,
+  "payment_date": {
+    "$date": "2025-11-07T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "69209bc0a3fbfaa3c78cfd1d"
+  },
+  "order_id": 1002,
+  "payment_type": "ABA",
+  "amount": 700,
+  "payment_date": {
+    "$date": "2025-11-21T17:05:04.656Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "692180c0bb875340e2c3f11a"
+  },
+  "order_id": 1001,
+  "payment_type": "Cash",
+  "amount": 700,
+  "payment_date": {
+    "$date": "2025-11-22T09:22:08.844Z"
+  }
+}]

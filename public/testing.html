@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Computer Shop Dashboard</title>
+<link rel="stylesheet" href="testing.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+<div class="logo">
+<img src="image/logo.avif" alt="Logo">
+<h2>ហាងលក់<br>COMPUTER</h2>
+</div>
+
+<ul class="menu">
+
+<li class="active"><a href="testing.html">Dashboard</a></li>
+<li><a href="Customerpage.html">Customers</a></li>
+<li><a href="Instock.html">In Stock</a></li>
+<li><a href="Item_Orders.html">Item Orders</a></li>
+<li><a href="Orders.html">Orders</a></li>
+<li><a href="Payments.html">Payments</a></li>
+<li><a href="Purchase_Orders.html">Purchase Orders</a></li>
+<li><a href="Suppliers.html">Suppliers</a></li>
+<li><a href="product.html">Products</a><li>
+
+</ul>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- TOPBAR -->
+<header class="topbar">
+
+<input type="text" placeholder="Search...">
+
+<div class="profile">
+<img src="image/user.png" alt="User">
+<span>Admin</span>
+</div>
+
+</header>
+
+
+<!-- DASHBOARD CARDS -->
+<section class="cards">
+
+<a href="Customerpage.html" class="card blue">
+<img src="image/customer.png">
+<p>Customers</p>
+<div id="customer-count">0</div>
+</a>
+
+<a href="Instock.html" class="card green">
+<img src="image/instock.png">
+<p>In Stock</p>
+<div id="instock-count">0</div>
+</a>
+
+<a href="Orders.html" class="card orange">
+<img src="image/order.png">
+<p>Orders</p>
+<div id="orders-count">0</div>
+</a>
+
+<a href="Payments.html" class="card purple">
+<img src="image/payment.png">
+<p>Payments</p>
+<div id="payments-count">0</div>
+</a>
+
+</section>
+
+
+<!-- HIGHLIGHT -->
+<section class="highlight">
+
+<div class="highlight-text">
+<h2>Best Deals on Computer Accessories</h2>
+<p>Latest laptops, keyboards, mice & gaming gear available now</p>
+<button>View Products</button>
+</div>
+
+<div class="highlight-img">
+<img src="image/imac highlight.jpg" alt="Products">
+</div>
+
+</section>
+
+
+<!-- HOT PRODUCTS -->
+<section class="products-section">
+
+<h2>Hot Promotion</h2>
+
+<div class="products">
+
+    <div class="product-card">
+        <span class="discount">10%</span>
+        <img src="image/zenbook.png">
+        <h4>ASUS VBook 1/8 52mm</h4>
+        <p class="price">$105.00<span>$115.00</span></p>
+    </div>
+
+    <div class="product-card">
+        <span class="discount">50%</span>
+        <img src="image/gamingasus.png">
+        <h4>ASUS VBook15</h4>
+        <p class="price">$210.00 <span>$220.00</span></p>
+    </div>
+
+    <div class="product-card">
+        <span class="discount">50%</span>
+        <img src="image/ga503 -rog.jpg">
+        <h4>ASUS VBook30</h4>
+        <p class="price">$320.50 <span>$330.00</span></p>
+    </div>
+
+    <div class="product-card">
+        <span class="discount">50%</span>
+        <img src="image/Laptop ASUS ROG Strix G16 1TB.webp">
+        <h4>ASUS VBook Gaming</h4>
+        <p class="price">$1050.00 <span>$1150.00</span></p>
+    </div>
+    <!-- imac -->
+    <div class="product-card">
+        <span class="discount">50%</span>
+        <img src="image/mac1.jpg">
+        <h4>Mac book M1</h4>
+        <p class="price">$860.00 <span>$870.00</span></p>
+    </div>
+    <div class="product-card">
+        <span class="discount">50%</span>
+        <img src="image/mac2.webp">
+        <h4>Mac book M2</h4>
+        <p class="price">$960.00 <span>$980.00</span></p>
+    </div>
+    <div class="product-card">
+        <span class="discount">50%</span>
+        <img src="image/mac3.webp">
+        <h4>Mac book M3</h4>
+        <p class="price">$900.00 <span>$1000.00</span></p>
+    </div>
+    <div class="product-card">
+        <span class="discount">50%</span>
+        <img src="image/ac4.jpg">
+        <h4>Mac book M4</h4>
+        <p class="price">$1200.00 <span>$1400.00</span></p>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- RECENT ORDERS -->
+<section class="table-section">
+
+<h3>Recent Orders</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Item</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>#101</td>
+<td>John</td>
+<td>Laptop</td>
+<td>$1200</td>
+<td class="paid">Paid</td>
+</tr>
+
+<tr>
+<td>#102</td>
+<td>Emma</td>
+<td>Keyboard</td>
+<td>$80</td>
+<td class="pending">Pending</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="testing.js"></script>
+
+</body>
+</html>

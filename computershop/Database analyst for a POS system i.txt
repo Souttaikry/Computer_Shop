@@ -1,0 +1,8 @@
+Database analyst for a POS system in Computer Shop focuses on orther and sale Product
++Design  Collection For
+Suppliers:Supplier_Id,name,Phone,Email,Address;
+Purchase Order:po_id,Suppliers_Id,Order_date,Status,items,Total_cost;
+instock:instock_id,po_id,Supplier_id,receive_date,items,Received_by;
+Order:order_id,customer_id,order_date,total_amount;
+item_order:Order_id,Product_id,quantity,price;
+payment:order_id,payment_type,amount,payment_date;

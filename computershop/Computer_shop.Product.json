@@ -1,0 +1,30 @@
+[{
+  "_id": {
+    "$oid": "690df27febb9a874dc57f499"
+  },
+  "product_id": 1,
+  "name": "Laptop ASUS",
+  "category": "Laptop",
+  "price": 650,
+  "stock": 8
+},
+{
+  "_id": {
+    "$oid": "690df27febb9a874dc57f49a"
+  },
+  "product_id": 2,
+  "name": "Dell Monitor 24inch",
+  "category": "Monitor",
+  "price": 120,
+  "stock": 15
+},
+{
+  "_id": {
+    "$oid": "690df27febb9a874dc57f49b"
+  },
+  "product_id": 3,
+  "name": "Logitech Mouse",
+  "category": "Accessory",
+  "price": 25,
+  "stock": 46
+}]

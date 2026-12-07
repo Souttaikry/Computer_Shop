@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders Page</title>
+    <link rel="stylesheet" href="Item_Orders.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="image/logo.avif" alt="Computer Shop Logo">
+            <h2>COMPUTER SHOP</h2>
+        </div>
+
+        <ul class="menu">
+            <a href="testing.html"><li>Dashboard</li></a>
+            <a href="Customerpage.html"><li class="active">Customers</li></a>
+            <a href="Instock.html"><li>In Stock</li></a>
+            <a href="Item_Orders.html"><li>Item Orders</li></a>
+            <a href="Orders.html"><li>Orders</li></a>
+            <a href="Payments.html"><li>Payments</li></a>
+            <a href="Purchase_Orders.html"><li>Purchase Orders</li></a>
+            <a href="Suppliers.html"><li>Suppliers</li></a>
+            <a href="product.html"><li>Products</li></a>
+        </ul>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- SEARCH SECTION -->
+        <div class="search-header">
+            <h2>Search InStock</h2>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search Orders...">
+                <button onclick="searchOrders()" class="btn search">Search</button>
+                <button onclick="deleteSelected()" class="btn delete">Delete Selected</button>
+            </div>
+        </div>
+
+
+        <!-- CUSTOMER LIST -->
+        <div class="card">
+
+            <h1>Orders List</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th><input type="checkbox"></th>
+                       <!-- <th>Id</th> -->
+                        
+                        <th>order_id</th>
+                        <th>product</th>
+                        <th>customer_Id</th>
+                        <th>order_date</th>
+                        <th>Total_amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>1</td>
+                        <td>Minitor</td>
+                        <td>1001</td>
+                        <td>1</td>
+                        <td>2024-01-15</td>
+                        <td>$720</td>
+                        <td>
+                            <button class="btn edit">Edit</button>
+                            <button class="btn delete">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr class="sub-row">
+                        <td colspan="8">
+                            📝 Last Order: Laptop • Total: $720 • Joined: 2024
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>2</td>
+                        <td>Keyboard</td>
+                        <td>1001</td>
+                        <td>3</td>
+                        <td>2024-01-16</td>
+                        <td>$120</td>
+                       
+                        <td>
+                            <button class="btn edit">Edit</button>
+                            <button class="btn delete">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr class="sub-row">
+                        <td colspan="8">
+                            📝 Last Order: Mouse • Total: $120 • Joined: 2025
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+
+        <!-- ADD CUSTOMER SECTION -->
+        <div class="form-card">
+
+            <h2>Add New Order</h2>
+
+            <form>
+
+                <div class="form-group">
+                    <label>product name</label>
+                    <input id="Product" placeholder="Enter Product">
+                </div>
+                <div class="form-group">
+                    <label>order_date</label>
+                    <input id="order_date" type="date">
+                </div>
+                <div class="form-group">
+                    <label>order_id</label>
+                    <input id="order_id" placeholder="Enter Order ID">
+                </div>
+
+                <div class="form-group">
+                    <label>customer_id</label>
+                    <input id="customer_id" placeholder="Enter Customer ID">
+                </div>
+                <div class="form-group">
+                    <label>Total_amount</label>
+                    <input id="total_amount" placeholder="Enter Total Amount">
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn save">Save</button>
+                    <button type="reset" class="btn cancel">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+<script src="order.js"></script>
+</body>
+</html>

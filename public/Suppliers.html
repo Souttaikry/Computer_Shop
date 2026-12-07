@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Suppliers Page</title>
+    <link rel="stylesheet" href="Purchase_orders.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="image/logo.avif" alt="Computer Shop Logo">
+            <h2>COMPUTER SHOP</h2>
+        </div>
+
+        <ul class="menu">
+            <a href="testing.html"><li>Dashboard</li></a>
+            <a href="Customerpage.html"><li class="active">Customers</li></a>
+            <a href="Instock.html"><li>In Stock</li></a>
+            <a href="Item_Orders.html"><li>Item Orders</li></a>
+            <a href="Orders.html"><li>Orders</li></a>
+            <a href="Payments.html"><li>Payments</li></a>
+            <a href="Purchase_Orders.html"><li>Purchase Orders</li></a>
+            <a href="Suppliers.html"><li>Suppliers</li></a>
+            <a href="product.html"><li>Products</li></a>
+        </ul>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- SEARCH SECTION -->
+        <div class="search-header">
+            <h2>Search supplier</h2>
+
+            <div class="search-box">
+                <input id="searchInput" placeholder="Search..." onkeyup="searchSuppliers()">
+                <button onclick="searchSuppliers()" class="btn search">Search</button>
+                <button onclick="deleteSelected()" class="btn delete">Delete Selected</button>
+            </div>
+        </div>
+
+
+        <!-- CUSTOMER LIST -->
+        <div class="card">
+
+            <h1>Suppliers List</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th><input type="checkbox"></th>
+                        <th>ID</th>
+                        <th>supplier_id</th>
+                        <th>name</th>
+                        <th>phone</th>
+                        <th>email</th>
+                        <th>address</th>
+                       
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>1</td>
+                        <td>SUP001</td>
+                        <td>Tech Supplier Ltd</td>
+                        <td>0771234567</td>
+                        <td>techsupplier@example.com</td>
+                        <td>Phnom penh</td>
+
+                        <td>
+                            <button class="btn edit">Edit</button>
+                            <button class="btn delete">Delete</button>
+                        </td>
+                    </tr>
+
+                        <!-- <tr class="sub-row">
+                            <td colspan="8">
+                                📝 Last Order: Laptop • Total: $1200 • Joined: 2024
+                            </td>
+                        </tr> -->
+
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>2</td>
+                        <td>SUP002</td>
+                        <td>Global Tech Solutions</td>
+                        <td>0123456789</td>
+                        <td>Supplier@gmail.com</td>
+                        <td>Phnom penh </td>
+                        
+                        <td>
+                            <button class="btn edit">Edit</button>
+                            <button class="btn delete">Delete</button>
+                        </td>
+                    </tr>
+
+                    <!-- <tr class="sub-row">
+                        <td colspan="8">
+                            📝 Last Order: Mouse • Total: $1200 • Joined: 2025
+                        </td>
+                    </tr> -->
+                    
+
+                </tbody>
+            </table>
+
+        </div>
+
+
+        <!-- ADD CUSTOMER SECTION -->
+        <div class="form-card">
+
+            <h2>Add New Supplier</h2>
+
+            <form>
+
+                <div class="form-group">
+                    <label>supplier_id</label>
+                    <input id="supplier_id" placeholder="Supplier ID">
+                </div>
+
+                <div class="form-group">
+                    <label>supplier_name</label>
+                    <input id="name" placeholder="Supplier Name">
+                </div>
+
+                <div class="form-group">
+                    <label>phone</label>
+                    
+                    <input id="phone" placeholder="Phone">
+                </div>
+                <div class="form-group">
+                    <!-- <label>email</label>
+                    <input type="email" placeholder="Enter email">
+                </div> -->
+                <div class="form-group">
+                    <label>address</label>
+                    <input id="address" placeholder="Address">
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn save">Save</button>
+                    <button type="reset" class="btn cancel">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+<script src="Supplier.js"></script>
+</body>
+</html>

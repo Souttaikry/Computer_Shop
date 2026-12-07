@@ -1,0 +1,20 @@
+[{
+  "_id": {
+    "$oid": "69209ab3a3fbfaa3c78cfd1a"
+  },
+  "supplier_id": "SUP001",
+  "name": "Tech Supplier Ltd",
+  "phone": "012345678",
+  "email": "supplier@gmail.com",
+  "address": "Phnom Penh"
+},
+{
+  "_id": {
+    "$oid": "69217f2ebb875340e2c3f114"
+  },
+  "supplier_id": "SUP001",
+  "name": "Tech Supplier Ltd",
+  "phone": "012345678",
+  "email": "supplier@gmail.com",
+  "address": "Phnom Penh"
+}]

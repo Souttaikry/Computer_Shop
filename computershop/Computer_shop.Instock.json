@@ -1,0 +1,38 @@
+[{
+  "_id": {
+    "$oid": "69209b22a3fbfaa3c78cfd1c"
+  },
+  "instock_id": "IN001",
+  "po_id": "PO001",
+  "supplier_id": "SUP001",
+  "receive_date": {
+    "$date": "2025-11-21T17:02:26.383Z"
+  },
+  "items": [
+    {
+      "product_id": 1,
+      "qty_received": 5,
+      "cost": 120
+    }
+  ],
+  "received_by": "Admin"
+},
+{
+  "_id": {
+    "$oid": "69217f7bbb875340e2c3f116"
+  },
+  "instock_id": "IN001",
+  "po_id": "PO001",
+  "supplier_id": "SUP001",
+  "receive_date": {
+    "$date": "2025-11-22T09:16:43.007Z"
+  },
+  "items": [
+    {
+      "product_id": 1,
+      "qty_received": 5,
+      "cost": 120
+    }
+  ],
+  "received_by": "taikry"
+}]

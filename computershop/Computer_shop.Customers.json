@@ -1,0 +1,54 @@
+[{
+  "_id": {
+    "$oid": "690df465ebb9a874dc57f49c"
+  },
+  "customer_id": 1,
+  "name": "John Smith",
+  "phone": "098765432",
+  "address": "Phnom Penh"
+},
+{
+  "_id": {
+    "$oid": "690df465ebb9a874dc57f49d"
+  },
+  "customer_id": 2,
+  "name": "Sok ara",
+  "phone": "012345678",
+  "address": "Siem Reap"
+},
+{
+  "_id": {
+    "$oid": "690df465ebb9a874dc57f49e"
+  },
+  "customer_id": 3,
+  "name": "Sout Taikry",
+  "phone": "098765432",
+  "address": "Phnom Penh"
+},
+{
+  "_id": {
+    "$oid": "690df465ebb9a874dc57f49f"
+  },
+  "customer_id": 4,
+  "name": "Noun Pheakna",
+  "phone": "012345678",
+  "address": "Kompot"
+},
+{
+  "_id": {
+    "$oid": "6920584fb324cfb0415f280f"
+  },
+  "customer_id": "1",
+  "name": "Noun Pheakna",
+  "phone": "098765432",
+  "address": "Takeo"
+},
+{
+  "_id": {
+    "$oid": "6920584fb324cfb0415f2810"
+  },
+  "customer_id": "2",
+  "name": "Meas kimleng",
+  "phone": "012345678",
+  "address": "Siem Reap"
+}]

@@ -1,0 +1,57 @@
+[{
+  "_id": {
+    "$oid": "690dfc57ebb9a874dc57f4a7"
+  },
+  "order_id": 1002,
+  "customer_id": 2,
+  "order_date": {
+    "$date": "2025-11-07T14:04:07.488Z"
+  },
+  "total_amount": 720
+},
+{
+  "_id": {
+    "$oid": "6921806dbb875340e2c3f117"
+  },
+  "order_id": 1001,
+  "customer_id": 1,
+  "order_date": {
+    "$date": "2025-11-22T09:20:45.623Z"
+  },
+  "total_amount": 0
+},
+{
+  "_id": {
+    "$oid": "6928362221e4c4c2572df52b"
+  },
+  "order_id": 1001,
+  "customer_id": 1,
+  "order_date": {
+    "$date": "2025-11-27T11:29:38.684Z"
+  },
+  "total_amount": 120
+},
+{
+  "_id": {
+    "$oid": "6928363e21e4c4c2572df52c"
+  },
+  "Product": "Minitor",
+  "order_id": 1001,
+  "customer_id": 1,
+  "order_date": {
+    "$date": "2025-11-27T11:30:06.442Z"
+  },
+  "total_amount": 120
+},
+{
+  "_id": {
+    "$oid": "6928376a21e4c4c2572df52d"
+  },
+  "Product": "Minitor",
+  "order_id": 1001,
+  "customer_id": 1,
+  "order_date": {
+    "$date": "2025-11-27T11:35:06.449Z"
+  },
+  "total_amount": 120
+}]

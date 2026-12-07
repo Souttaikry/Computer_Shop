@@ -1,0 +1,40 @@
+[{
+  "_id": {
+    "$oid": "69209ae2a3fbfaa3c78cfd1b"
+  },
+  "po_id": "PO001",
+  "supplier_id": "SUP001",
+  "order_date": {
+    "$date": "2025-11-21T17:01:22.761Z"
+  },
+  "status": "Pending",
+  "items": [
+    {
+      "product_id": 1,
+      "qty_ordered": 10,
+      "qty_received": 0,
+      "cost": 120
+    }
+  ],
+  "total_cost": 1200
+},
+{
+  "_id": {
+    "$oid": "69217f4fbb875340e2c3f115"
+  },
+  "po_id": "PO001",
+  "supplier_id": "SUP001",
+  "order_date": {
+    "$date": "2025-11-22T09:15:59.511Z"
+  },
+  "status": "Pending",
+  "items": [
+    {
+      "product_id": 1,
+      "qty_ordered": 10,
+      "qty_received": 0,
+      "cost": 120
+    }
+  ],
+  "total_cost": 1200
+}]

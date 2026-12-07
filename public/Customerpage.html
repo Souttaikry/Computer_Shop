@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Page</title>
+    <link rel="stylesheet" href="Customer.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="image/logo.avif" alt="Computer Shop Logo">
+            <h2>COMPUTER SHOP</h2>
+        </div>
+
+        <ul class="menu">
+            <a href="testing.html"><li>Dashboard</li></a>
+            <a href="Customerpage.html"><li class="active">Customers</li></a>
+            <a href="instock.html"><li>InStock</li></a>
+            <a href="Item_Orders.html">Item Orders</a>
+            <a href="orders.html"><li>Orders</li></a>
+            <a href="payments.html"><li>Payments</li></a>
+            <a href="purchaseorders.html"><li>Purchase Orders</li></a>
+            <a href="suppliers.html"><li>Suppliers</li></a>
+            <a href="product.html"><li>Products</li></a>
+        </ul>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- SEARCH SECTION -->
+        <div class="search-header">
+            <h2>Search Customer</h2>
+
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search Customers..."
+                    onkeyup="searchCustomers()"
+                >
+
+                <button onclick="searchCustomers()" class="btn search">Search</button>
+
+                <button onclick="deleteSelected()" class="btn delete">
+                    Delete Selected
+                </button>
+            </div>
+        </div>
+
+
+        <!-- CUSTOMER LIST -->
+        <div class="card">
+
+            <h1>Customer List</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th><input type="checkbox"></th>
+                        <th>ID</th>
+                        <th>Coustomer ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <!-- <th>Email</th> -->
+                        <!-- <th>Details</th> -->
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>1</td>
+                        <td>John Smith</td>
+                        <td>098765432</td>
+                        <td>Phnom Penh</td>
+                        <!-- <td>john@example.com</td> -->
+                        <td>VIP</td>
+                        <td>
+                            <button class="btn edit">Edit</button>
+                            <button class="btn delete">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr class="sub-row">
+                        <td colspan="8">
+                            📝 Last Order: Laptop • Total: $1200 • Joined: 2024
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>2</td>
+                        <td>Sok Dara</td>
+                        <td>012345678</td>
+                        <td>Siem Reap</td>
+                        <!-- <td>dara@example.com</td> -->
+                        <td>Regular</td>
+                        <td>
+                            <button class="btn edit">Edit</button>
+                            <button class="btn delete">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr class="sub-row">
+                        <td colspan="8">
+                            📝 Last Order: Mouse • Total: $25 • Joined: 2025
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+
+        <!-- ADD CUSTOMER SECTION -->
+        <div class="form-card">
+
+            <h2>Add New Customer</h2>
+
+            <form>
+                <!-- <div class="form-group">
+                    <label >Customer_Id</label>
+                    <input type="text"placeholder="Enter customer_Id">
+                </div> -->
+                <div class="form-group">
+                    <label>Customer ID</label>
+                    <input type="text" placeholder="Enter customer ID">
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Enter name">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" placeholder="Enter phone">
+                </div>
+
+               
+                <!-- <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email">
+                </div> -->
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea placeholder="Enter address"></textarea>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn save">Save</button>
+                    <button type="reset" class="btn cancel">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+<script src="customer.js"></script>
+</body>
+</html>
