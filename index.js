@@ -19,10 +19,14 @@ app.use(express.static(path.join(__dirname, 'public')
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'testing.html'));
 });
-const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/Computer_shop';
-mongoose.connect(mongoUri).catch(err => {
-    console.error('MongoDB connection failed:', err.message);
-});
+const mongoUri = process.env.MONGODB_URI || (!process.env.VERCEL && 'mongodb://localhost:27017/Computer_shop');
+if (mongoUri) {
+    mongoose.connect(mongoUri, { dbName: 'Computer_shop' }).catch(err => {
+        console.error('MongoDB connection failed:', err.message);
+    });
+} else {
+    console.error('MONGODB_URI must be configured in Vercel to connect to the database.');
+}
 
 if (require.main === module) {
     app.listen(process.env.PORT || 5000, () => {
@@ -30,6 +34,13 @@ if (require.main === module) {
     });
 }
 module.exports = app;
+
+app.use('/api', (req, res, next) => {
+    if (!mongoUri) {
+        return res.status(503).json({ error: 'Database is not configured. Set MONGODB_URI in Vercel.' });
+    }
+    next();
+});
 
 // ===== Dashboard Statistics API =====
 

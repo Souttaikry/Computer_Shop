@@ -1,35 +1,33 @@
-async function Loadingform(){
-    
-    const response = await fetch('/api/stats/getTotalCustomers');
-    const data = await response.json();
-    const customerName = document.getElementById('customer-count');
-    if (customerName) {
-        customerName.innerText = data.total;
-    }
+async function loadCount(url, elementId, field) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
 
-    const responseinstock = await fetch('/api/stats/getTotalInStock');
-    const datainstock = await responseinstock.json();
-    const inStockName = document.getElementById('instock-count');
-    if (inStockName) {
-        inStockName.innerText = datainstock.total3;
-    }
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`Could not load ${elementId} (${response.status})`);
+        }
 
-    const responseorders = await fetch('/api/stats/getTotalOrders');
-    const dataorders = await responseorders.json();
-
-    const ordersName = document.getElementById('orders-count');
-    if (ordersName) {
-         ordersName.innerText = dataorders.total1;
-    }
-
-    const responsepayments = await fetch('/api/stats/getTotalPayments');
-    const datapayments = await responsepayments.json();
-    const paymentsName = document.getElementById('payments-count');
-    if (paymentsName) {
-        paymentsName.innerText = datapayments.total2;
+        const data = await response.json();
+        if (!Number.isFinite(data[field])) {
+            throw new Error(`Invalid count returned for ${elementId}`);
+        }
+        element.innerText = data[field];
+    } catch (error) {
+        console.error(error);
+        element.innerText = "—";
     }
 }
 
-window .onload =() => {
+function Loadingform() {
+    return Promise.all([
+        loadCount('/api/stats/getTotalCustomers', 'customer-count', 'total'),
+        loadCount('/api/stats/getTotalInStock', 'instock-count', 'total3'),
+        loadCount('/api/stats/getTotalOrders', 'orders-count', 'total1'),
+        loadCount('/api/stats/getTotalPayments', 'payments-count', 'total2')
+    ]);
+}
+
+window.onload = () => {
     Loadingform();
 };
